@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- Этот тег обязателен! Он говорит смартфонам подстраивать масштаб -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Адаптивный Профиль</title>
+    <style>
+        /* Базовые стили */
+        body {
+            margin: 0;
+            padding: 20px; /* Отступы по краям для мобильных */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+            box-sizing: border-box;
+        }
+
+        /* Карточка профиля */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* Поддержка для Safari (iPhone) */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 30px;
+            border-radius: 24px;
+            width: 100%;
+            /* Резиновая ширина: на мобилках растягивается, на ПК сужается */
+            max-width: 360px; 
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            box-sizing: border-box;
+        }
+
+        /* Аватар */
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #fff;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 15px;
+            color: #e2e8f0;
+            margin: 0 0 30px 0;
+        }
+
+        /* Контейнер кнопок */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Кнопки-ссылки */
+        .btn {
+            display: block;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent; /* Убирает синюю рамку при клике на смартфонах */
+        }
+
+        /* Цвета брендов */
+        .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .youtube { background-color: #ff0000; }
+        .whatsapp { background-color: #25d366; }
+
+        /* Эффекты при наведении (для ПК) */
+        @media (hover: hover) {
+            .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+                filter: brightness(1.1);
+            }
+        }
+
+        /* Эффект при нажатии (для смартфонов) */
+        .btn:active {
+            transform: scale(0.98);
+            filter: brightness(0.9);
+        }
+
+        /* Адаптивность для совсем маленьких экранов (например, старые iPhone) */
+        @media (max-width: 360px) {
+            .profile-card {
+                padding: 30px 20px;
+            }
+            h1 { font-size: 20px; }
+            .btn { font-size: 14px; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="avatar">😎</div>
+        
+        <h1>Твое Имя</h1>
+        <p>Добро пожаловать в мой профиль!</p>
+
+        <div class="links-container">
+            <!-- Замени ссылки на свои -->
+            <a href="https://instagram.com/твой_логин" target="_blank" class="btn instagram" data-name="Instagram">Instagram</a>
+            <a href="https://youtube.com/твой_канал" target="_blank" class="btn youtube" data-name="YouTube">YouTube</a>
+            <a href="https://wa.me/твой_номер" target="_blank" class="btn whatsapp" data-name="WhatsApp">WhatsApp</a>
+        </div>
+    </div>
+
+    <script>
+        // JS обрабатывает клики на любом устройстве
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const name = button.getAttribute('data-name');
+                console.log(`Клик по ссылке: ${name}`);
+            });
+        });
+    </script>
+
+</body>
+</html>
