@@ -1,0 +1,164 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: #0a0a14; /* Темно-синий глубокий цвет */
+}
+
+/* Настоящий красивый градиентный фон */
+.space-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1a1a3a 0%, #05050b 100%);
+    z-index: 0;
+}
+
+/* Контейнер кубика снова на весь экран, чтобы Three.js не ломался */
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.header, .footer {
+    pointer-events: auto; /* Разрешаем кликать на кнопки */
+}
+
+/* Верхняя панель */
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.header-left {
+    display: flex;
+    gap: 10px;
+}
+
+.info-block {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #00ffcc;
+    border: 1px solid rgba(0, 255, 204, 0.3);
+}
+
+.hint-container { position: relative; }
+.hint-text {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 200px;
+    background: rgba(10, 10, 25, 0.95);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ff007f;
+    font-size: 13px;
+    color: #fff;
+    box-shadow: 0 5px 20px rgba(255, 0, 127, 0.3);
+}
+
+/* НИЖНЯЯ ПАНЕЛЬ: Кнопки стали крупнее и прижаты к низу */
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: linear-gradient(0deg, rgba(5, 5, 11, 0.9) 50%, rgba(5, 5, 11, 0) 100%);
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    max-width: 700px;
+    width: 100%;
+}
+
+.control-btn {
+    padding: 16px 4px; /* Увеличенный размер кнопок */
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+    background: #00ffcc;
+    color: #000;
+    border-color: #00ffcc;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+}
+
+.system-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.menu-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    background: transparent;
+    color: #ff007f;
+    border: 1px solid #ff007f;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.menu-btn:hover {
+    background: #ff007f;
+    color: #fff;
+    box-shadow: 0 0 12px #ff007f;
+}
+
+.menu-btn.system.action {
+    color: #ff9f43;
+    border-color: #ff9f43;
+}
+.menu-btn.system.action:hover {
+    background: #ff9f43;
+    color: #fff;
+    box-shadow: 0 0 12px #ff9f43;
+}
+
+.hidden { display: none; }
+
+/* Адаптация для мобильных */
+@media (max-width: 650px) {
+    .controls-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .control-btn { padding: 12px 2px; font-size: 14px; }
+    .info-block { font-size: 12px; padding: 6px 10px; }
+}
