@@ -3,61 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Неоновый Кубик Рубика</title>
+    <title>Неоновый Калькулятор</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Задний фон -->
-    <div class="space-bg"></div>
-
-    <!-- Контейнер для 3D Кубика (теперь на весь экран) -->
-    <div id="canvas-container"></div>
-
-    <!-- Интерфейс поверх кубика -->
-    <div class="ui-overlay">
-        <!-- ВЕРХ: Счетчики и Подсказка -->
-        <div class="header">
-            <div class="header-left">
-                <div id="move-counter" class="info-block">Ходы: 0</div>
-                <div id="time-counter" class="info-block">Время: 00:00</div>
-            </div>
-            <div class="header-right">
-                <div class="hint-container">
-                    <button id="hint-btn" class="menu-btn hint-active">Подсказка</button>
-                    <div id="hint-text" class="hint-text hidden">Начни с белого креста наверху!</div>
-                </div>
-            </div>
+    <div class="calc-container">
+        <!-- Экран калькулятора -->
+        <div class="calc-screen">
+            <div id="history" class="screen-history"></div>
+            <div id="display" class="screen-output">0</div>
         </div>
 
-        <!-- НИЗ: Все 12 кнопок в самом низу экрана -->
-        <div class="footer">
-            <div class="controls-grid">
-                <button class="control-btn" data-face="L" data-dir="1">L ↻</button>
-                <button class="control-btn" data-face="R" data-dir="1">R ↻</button>
-                <button class="control-btn" data-face="U" data-dir="1">U ↻</button>
-                <button class="control-btn" data-face="D" data-dir="1">D ↻</button>
-                <button class="control-btn" data-face="F" data-dir="1">F ↻</button>
-                <button class="control-btn" data-face="B" data-dir="1">B ↻</button>
+        <!-- Сетка кнопок -->
+        <div class="calc-buttons">
+            <button class="btn fn" data-action="clear">C</button>
+            <button class="btn fn" data-action="backspace">⌫</button>
+            <button class="btn op" data-action="divide">/</button>
+            <button class="btn op" data-action="multiply">*</button>
 
-                <button class="control-btn" data-face="L" data-dir="-1">L ↺</button>
-                <button class="control-btn" data-face="R" data-dir="-1">R ↺</button>
-                <button class="control-btn" data-face="U" data-dir="-1">U ↺</button>
-                <button class="control-btn" data-face="D" data-dir="-1">D ↺</button>
-                <button class="control-btn" data-face="F" data-dir="-1">F ↺</button>
-                <button class="control-btn" data-face="B" data-dir="-1">B ↺</button>
-            </div>
+            <button class="btn num">7</button>
+            <button class="btn num">8</button>
+            <button class="btn num">9</button>
+            <button class="btn op" data-action="subtract">-</button>
 
-            <div class="system-buttons">
-                <button id="reset-btn" class="menu-btn system">Сброс</button>
-                <button id="scramble-btn" class="menu-btn system action">Запутать куб</button>
-            </div>
+            <button class="btn num">4</button>
+            <button class="btn num">5</button>
+            <button class="btn num">6</button>
+            <button class="btn op" data-action="add">+</button>
+
+            <button class="btn num">1</button>
+            <button class="btn num">2</button>
+            <button class="btn num">3</button>
+            <button class="btn equal-row" id="equal">=</button>
+
+            <button class="btn num zero">0</button>
+            <button class="btn num" data-action="decimal">.</button>
         </div>
     </div>
 
-    <!-- Подключение Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
